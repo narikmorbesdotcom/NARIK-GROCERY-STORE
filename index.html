@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b35">
+  <title>NARIK Grocery Store | Handmade Neem & Aloe Vera Soap</title>
+  <style>
+    :root { --green:#174b35; --light:#f4f8f2; --gold:#e5b85c; --ink:#1e2b24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial, sans-serif; color:var(--ink); background:var(--light); }
+    header { background:var(--green); color:white; padding:22px 16px; text-align:center; }
+    header h1 { margin:0; letter-spacing:2px; font-size:28px; }
+    header p { margin:7px 0 0; }
+    main { max-width:900px; margin:28px auto; padding:0 16px; }
+    .hero { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center; background:white; padding:22px; border-radius:18px; box-shadow:0 5px 20px #173b2612; }
+    .soap-art { min-height:260px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(135deg,#e8f1df,#c8dfc2); }
+    .soap { width:170px; height:115px; border-radius:20px; background:linear-gradient(145deg,#8baf68,#456d3d); color:#fff; display:grid; place-items:center; text-align:center; font-weight:bold; font-size:19px; box-shadow:8px 12px 18px #263c2b44; transform:rotate(-7deg); border:5px solid #d8e7c9; }
+    h2 { color:var(--green); margin-top:0; }
+    .price { font-size:30px; font-weight:bold; color:var(--green); margin:12px 0; }
+    .tag { display:inline-block; background:#edf5e9; color:var(--green); padding:7px 11px; border-radius:20px; font-size:13px; margin:3px; }
+    .buy { display:inline-block; background:#16834b; color:white; padding:13px 20px; border-radius:9px; text-decoration:none; font-weight:bold; border:0; cursor:pointer; }
+    .details { background:white; margin-top:20px; padding:22px; border-radius:16px; }
+    label { display:block; font-weight:bold; margin:12px 0 6px; }
+    input, textarea, select { width:100%; padding:12px; border:1px solid #cbd6cc; border-radius:8px; font:inherit; }
+    .qty { max-width:110px; }
+    .note { color:#5a685e; font-size:14px; line-height:1.5; }
+    footer { text-align:center; padding:24px 16px; color:#607066; }
+    @media(max-width:650px) { .hero { grid-template-columns:1fr; } .soap-art { min-height:210px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NARIK</h1>
+    <p>NARIK Grocery Store</p>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="soap-art" role="img" aria-label="Illustration of handmade neem and aloe vera soap">
+        <div class="soap">NARIK<br>NEEM + ALOE<br><small>HANDMADE SOAP</small></div>
+      </div>
+      <div>
+        <span class="tag">Handmade soap</span><span class="tag">100 g</span>
+        <h2>Neem + Aloe Vera Soap</h2>
+        <p>Neem aur Aloe Vera se bana handmade soap.</p>
+        <div class="price">₹25 <span style="font-size:15px;font-weight:normal">/ piece</span></div>
+        <p class="note">Delivery charges location ke hisaab se alag ho sakte hain. Order confirm karne se pehle WhatsApp par delivery charge poochhein.</p>
+        <a class="buy" href="#order">Order Now</a>
+      </div>
+    </section>
+
+    <section class="details" id="order">
+      <h2>Place Your Order</h2>
+      <form id="orderForm">
+        <label for="name">Your name</label>
+        <input id="name" required placeholder="Enter your name">
+        <label for="phone">Mobile number</label>
+        <input id="phone" required inputmode="tel" placeholder="Enter mobile number">
+        <label for="qty">Quantity</label>
+        <input class="qty" id="qty" type="number" min="1" value="1" required>
+        <p><strong>Product total: ₹<span id="total">25</span></strong></p>
+        <label for="address">Delivery address</label>
+        <textarea id="address" rows="3" required placeholder="House no., area, city, state, PIN code"></textarea>
+        <label for="payment">Payment preference</label>
+        <select id="payment">
+          <option>Cash on Delivery (confirm availability)</option>
+          <option>UPI payment</option>
+        </select>
+        <p class="note">UPI ID: <strong>22881962@airtel</strong>. UPI payment is checked manually after you share the payment confirmation. Please confirm delivery charges on WhatsApp.</p>
+        <button class="buy" type="submit">Send Order on WhatsApp</button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <p>© NARIK Grocery Store</p>
+    <p>Order help: 9588886793</p>
+  </footer>
+  <script>
+    const qty = document.getElementById('qty');
+    const total = document.getElementById('total');
+    qty.addEventListener('input', () => {
+      const n = Math.max(1, Number(qty.value) || 1);
+      total.textContent = n * 25;
+    });
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const n = document.getElementById('name').value.trim();
+      const p = document.getElementById('phone').value.trim();
+      const q = Math.max(1, Number(qty.value) || 1);
+      const a = document.getElementById('address').value.trim();
+      const pay = document.getElementById('payment').value;
+      const message = `Hello NARIK Grocery Store, I want to order Neem + Aloe Vera Handmade Soap.%0AName: ${encodeURIComponent(n)}%0AMobile: ${encodeURIComponent(p)}%0AQuantity: ${q}%0AProduct total: ₹${q*25}%0AAddress: ${encodeURIComponent(a)}%0APayment preference: ${encodeURIComponent(pay)}%0APlease confirm delivery charges.`;
+      window.open('https://wa.me/919588886793?text=' + message, '_blank');
+    });
+  </script>
+</body>
+</html>
